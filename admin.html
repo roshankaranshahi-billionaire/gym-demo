@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gym Admin & Renewal Queue</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Gym Admin & Renewal Queue</h1>
+      <p>Browser localStorage demo only — no shared cloud storage or automated background WhatsApp/SMS sending.</p>
+    </div>
+    <div class="actions">
+      <a href="index.html">Public Site</a>
+      <button type="button" id="exportJsonBtn">Backup JSON</button>
+      <label class="btn-file">Restore JSON <input type="file" id="importJsonInput" accept=".json" hidden /></label>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <h2>Gym Settings</h2>
+      <form id="gymSettingsForm" class="grid-2"></form>
+    </section>
+
+    <section class="panel">
+      <h2>Hero Slide Replacement (Upload / Drag & Drop)</h2>
+      <div class="upload-bar">
+        <select id="heroSlotSelect"></select>
+        <label class="dropzone" id="heroDropzone">
+          Drop image or pick file
+          <input type="file" id="heroFileInput" accept="image/*" hidden />
+        </label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Membership Plans</h2>
+      <div id="plansEditor" class="grid-2"></div>
+      <button type="button" id="savePlansBtn" style="margin-top:12px;">Save Plans</button>
+    </section>
+
+    <section class="panel">
+      <div class="row-head">
+        <h2>Renewal & Reminder Queue</h2>
+        <select id="renewalFilter">
+          <option value="All">All</option>
+          <option value="Active">Active</option>
+          <option value="Due Soon">Due Soon</option>
+          <option value="Overdue">Overdue</option>
+          <option value="Renewed">Renewed</option>
+        </select>
+      </div>
+      <form id="addRenewalForm" class="inline-grid">
+        <input name="name" required placeholder="Member name" />
+        <input name="mobile" required placeholder="10-digit mobile" />
+        <input name="plan" required placeholder="Plan (e.g. Quarterly)" />
+        <input name="dueDate" type="date" required />
+        <button type="submit">Add Member</button>
+      </form>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Member</th><th>Mobile</th><th>Plan</th><th>Due Date</th><th>Status</th><th>Reminder</th></tr></thead>
+          <tbody id="renewalsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="row-head">
+        <h2>Trial & Callback Leads</h2>
+        <button type="button" id="exportLeadsCsv">Export CSV</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Type</th><th>Name</th><th>Mobile</th><th>Goal / Batch</th><th>Status</th></tr></thead>
+          <tbody id="leadsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>

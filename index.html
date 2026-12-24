@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gym & Fitness Studio Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a href="#top" class="brand">
+        <span class="brand-mark" id="brandMark">GF</span>
+        <span id="headerGymName">Gym Demo Studio</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#plans">Memberships</a>
+        <a href="#batches">Batches & Zones</a>
+        <a href="#trainers">Trainers</a>
+        <a href="#renewal-check">Renewal Check</a>
+        <a href="#trial" class="btn btn-accent btn-sm">Free Trial</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero with 5 revolving demo slides -->
+    <section class="hero" id="heroSection">
+      <div class="hero-slides" id="heroSlides"></div>
+      <div class="hero-scrim"></div>
+      <div class="container hero-content">
+        <span class="demo-badge">DEMO • REPRESENTATIVE VISUALS</span>
+        <h1 id="heroHeadline">Train Stronger. Stay Consistent.</h1>
+        <p class="hero-sub" id="heroTimings">Morning & Evening Batches • Strength, Cardio & Functional Zones</p>
+        <div class="hero-actions">
+          <a href="#trial" class="btn btn-accent">Book Free Trial</a>
+          <a href="#plans" class="btn btn-light">View Plans</a>
+          <a href="#" id="heroWhatsapp" target="_blank" rel="noopener" class="btn btn-outline">WhatsApp</a>
+        </div>
+        <div class="hero-controls">
+          <button type="button" id="prevSlide" aria-label="Previous slide">‹</button>
+          <div class="hero-dots" id="heroDots"></div>
+          <button type="button" id="nextSlide" aria-label="Next slide">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Membership Plans -->
+    <section id="plans" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">MEMBERSHIPS</span>
+          <h2>Flexible Plans for Every Goal</h2>
+          <p>Configurable pricing and "Price on Request" support via Admin Panel.</p>
+        </div>
+        <div class="plan-filters" id="planFilters"></div>
+        <div class="plans-grid" id="plansGrid"></div>
+      </div>
+    </section>
+
+    <!-- Batches & Facilities -->
+    <section id="batches" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">FACILITIES & SCHEDULE</span>
+          <h2>Training Zones & Batches</h2>
+        </div>
+        <div class="info-grid" id="batchesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Trainers -->
+    <section id="trainers" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">COACHING TEAM</span>
+          <h2>Certified Trainers</h2>
+        </div>
+        <div class="trainers-grid" id="trainersGrid"></div>
+      </div>
+    </section>
+
+    <!-- Public Renewal Checker / Reminder Request -->
+    <section id="renewal-check" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">MEMBERSHIP STATUS</span>
+          <h2>Renewal Checker & Reminder Request</h2>
+          <p>Checks records saved in this browser's demo queue only — not live cloud member billing.</p>
+        </div>
+        <div class="checker-box">
+          <form id="renewalCheckForm" class="inline-form">
+            <input type="tel" id="renewalMobileInput" required pattern="[0-9]{10}" placeholder="Enter 10-digit mobile number" />
+            <button type="submit" class="btn btn-accent">Check Status</button>
+          </form>
+          <div id="renewalResult" class="result-card hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Free Trial & Enquiry Form -->
+    <section id="trial" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">GET STARTED</span>
+          <h2>Book a Free Trial / Enquiry</h2>
+        </div>
+        <form id="trialForm" class="lead-form">
+          <div class="form-grid">
+            <label>Full Name *<input type="text" name="name" required placeholder="Your name" /></label>
+            <label>Mobile Number *<input type="tel" name="mobile" required pattern="[0-9]{10}" placeholder="10-digit mobile" /></label>
+            <label>WhatsApp Number *<input type="tel" name="whatsapp" required pattern="[0-9]{10}" placeholder="10-digit WhatsApp" /></label>
+            <label>Fitness Goal
+              <select name="goal">
+                <option value="Fat Loss">Fat Loss</option>
+                <option value="Muscle Gain">Muscle Gain</option>
+                <option value="General Fitness">General Fitness</option>
+                <option value="Personal Training">Personal Training</option>
+              </select>
+            </label>
+            <label>Preferred Batch
+              <select name="batch">
+                <option value="Morning Batch">Morning Batch</option>
+                <option value="Evening Batch">Evening Batch</option>
+              </select>
+            </label>
+            <label>Notes<input type="text" name="notes" placeholder="Experience level, timing..." /></label>
+          </div>
+          <button type="submit" class="btn btn-accent" style="margin-top:16px;">Save Enquiry & Prepare WhatsApp</button>
+          <div id="trialConfirmation" class="result-card hidden"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid" id="footerGrid"></div>
+  </footer>
+
+  <!-- Floating Desktop Actions -->
+  <div class="floating-dock">
+    <button type="button" data-widget="trial">Trial</button>
+    <button type="button" data-widget="price">Plans</button>
+    <button type="button" data-widget="callback">Callback</button>
+    <a href="#" id="floatingWhatsapp" target="_blank" rel="noopener" class="wa">WhatsApp</a>
+  </div>
+
+  <!-- Mobile Sticky Bottom Bar -->
+  <div class="mobile-bar">
+    <a href="#plans">Plans</a>
+    <button type="button" data-widget="callback">Callback</button>
+    <a href="#trial" class="primary">Trial</a>
+    <a href="#" id="mobileWhatsapp" target="_blank" rel="noopener" class="wa">WhatsApp</a>
+  </div>
+
+  <!-- Popup Modal -->
+  <div class="modal hidden" id="widgetModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="widgetTitle">Quick Action</h3>
+        <button type="button" id="widgetClose">✕</button>
+      </div>
+      <div id="widgetBody"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
